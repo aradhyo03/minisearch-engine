@@ -1,0 +1,6 @@
+{
+  "name": "MiniSearch",
+  "description": "Explainable client-side text search engine with deterministic relevance ranking, contextual snippets, full-document preview, and fault-tolerant file ingestion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
