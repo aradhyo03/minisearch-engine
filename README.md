@@ -1,4 +1,4 @@
-# MiniSearch — Technical Architecture & Feature Specification
+# MiniSearch — Technical Architecture
 
 MiniSearch is a client-side, multi-corpus, multi-user local search engine architected for deterministic document indexing, ranked query evaluation, index inspection, and query analytics directly in the browser. It partitions all workspace state by user identity in `localStorage`, preserves persisted user state across session transitions without destructive resets on log-out, and initializes new or guest environments in a zero-seed state devoid of pre-built corpora or sample text fixtures.
 
