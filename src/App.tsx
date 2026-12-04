@@ -7,10 +7,13 @@ import {
   type PendingConfirmAction,
 } from './components/ConfirmDialog';
 import { DocumentPreview } from './components/DocumentPreview';
+import { Footer } from './components/Footer';
+import { GoogleAccountModal } from './components/GoogleAccountModal';
 import { HomeView } from './components/HomeView';
 import { IndexInspector } from './components/IndexInspector';
 import { IngestionPanel } from './components/IngestionPanel';
 import { KestrelBackdrop } from './components/KestrelBackdrop';
+import { LegalModal } from './components/LegalModal';
 import { SearchResults } from './components/SearchResults';
 import { ToastNotification } from './components/ToastNotification';
 import { TopBar, type AppView, type ThemeMode } from './components/TopBar';
@@ -101,22 +104,22 @@ function loadSavedGuestSearches(): number {
   }
 }
 
-function loadSavedActiveView(): AppView {
+function loadInitialAppView(): AppView {
   if (typeof window === 'undefined') return 'home';
-  try {
-    const saved = window.localStorage.getItem(ACTIVE_VIEW_STORAGE_KEY);
-    if (
-      saved === 'home' ||
-      saved === 'workspace' ||
-      saved === 'index' ||
-      saved === 'analytics'
-    ) {
-      return saved;
-    }
-    return 'home';
-  } catch {
+  const savedUser = loadSavedUser();
+  if (!savedUser) {
+    try {
+      window.localStorage.setItem(ACTIVE_VIEW_STORAGE_KEY, 'home');
+    } catch {}
     return 'home';
   }
+  try {
+    const saved = window.localStorage.getItem(ACTIVE_VIEW_STORAGE_KEY);
+    if (saved === 'workspace' || saved === 'index' || saved === 'analytics') {
+      return saved;
+    }
+  } catch {}
+  return 'workspace';
 }
 
 interface WorkspaceState {
@@ -156,7 +159,14 @@ export default function App() {
     return 'dark';
   });
 
-  const [activeView, setActiveView] = useState<AppView>(loadSavedActiveView);
+  const [activeView, setActiveView] = useState<AppView>(loadInitialAppView);
+  const handleSelectView = useCallback((nextView: AppView) => {
+    setActiveView(nextView);
+    try {
+      window.localStorage.setItem(ACTIVE_VIEW_STORAGE_KEY, nextView);
+    } catch {}
+  }, []);
+
   const [initialUser] = useState<AuthUser | null>(() =>
     typeof window !== 'undefined' ? loadSavedUser() : null,
   );
@@ -168,6 +178,8 @@ export default function App() {
   );
 
   const [authDrawerOpen, setAuthDrawerOpen] = useState(false);
+  const [googleModalOpen, setGoogleModalOpen] = useState(false);
+  const [legalModalType, setLegalModalType] = useState<'privacy' | 'terms' | null>(null);
   const [authDrawerMode, setAuthDrawerMode] =
     useState<AuthDrawerMode>('signin');
   const [quotaBlockedNotice, setQuotaBlockedNotice] = useState(false);
@@ -949,11 +961,17 @@ export default function App() {
   const isWorkspaceView = activeView === 'workspace';
 
   return (
-    <div className="relative min-h-screen">
+    <div
+      className="min-h-screen flex flex-col transition-colors duration-200"
+      style={{
+        backgroundColor: 'var(--kestrel-bg)',
+        color: 'var(--kestrel-text)',
+      }}
+    >
       <KestrelBackdrop />
 
       <div
-        className={`relative z-10 flex flex-col text-[28px] ${
+        className={`relative z-10 flex flex-1 flex-col text-[28px] ${
           isWorkspaceView
             ? 'min-h-screen lg:h-screen lg:overflow-hidden'
             : 'min-h-screen'
@@ -964,7 +982,7 @@ export default function App() {
             theme={theme}
             onToggleTheme={setTheme}
             activeView={activeView}
-            onSelectView={setActiveView}
+            onSelectView={handleSelectView}
             user={user}
             onOpenAuth={(mode) => openAuthDrawer(mode, false)}
             onSignOut={handleSignOut}
@@ -1257,6 +1275,15 @@ export default function App() {
         </main>
       </div>
 
+      {/* Architectural Footer */}
+      <Footer
+        user={user}
+        activeView={activeView}
+        onSelectView={handleSelectView}
+        onOpenAuth={() => openAuthDrawer('signin', false)}
+        onOpenLegal={(type) => setLegalModalType(type)}
+      />
+
       {/* Blurred-Backdrop Document Reader Modal */}
       <DocumentPreview
         document={selectedDocument}
@@ -1289,6 +1316,21 @@ export default function App() {
         hasPendingAction={pendingAction !== null}
         onClose={() => setAuthDrawerOpen(false)}
         onSuccess={handleAuthSuccess}
+        onOpenGoogleModal={() => setGoogleModalOpen(true)}
+      />
+
+      {/* Google Account Chooser Modal */}
+      <GoogleAccountModal
+        isOpen={googleModalOpen}
+        onClose={() => setGoogleModalOpen(false)}
+        onSuccess={handleAuthSuccess}
+        onOpenLegal={(type) => setLegalModalType(type)}
+      />
+
+      {/* Legal Info Modal */}
+      <LegalModal
+        type={legalModalType}
+        onClose={() => setLegalModalType(null)}
       />
 
       {/* Destructive Action Confirmation Dialog */}

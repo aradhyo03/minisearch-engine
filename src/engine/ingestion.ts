@@ -296,7 +296,7 @@ export async function ingestFiles(
       const bytes = new Uint8Array(buffer);
       const outcome = inspectAndDecodeBytes(bytes, extension);
 
-      if (!outcome.ok) {
+      if ('reason' in outcome) {
         const skippedEntry: SkippedFile = {
           id: uniqueId,
           name: file.name,
@@ -397,7 +397,7 @@ export function ingestSampleCorpus(entries: SampleCorpusEntry[]): IngestionSumma
       const bytes = entry.rawBytes ?? encoder.encode(entry.content ?? '');
       const outcome = inspectAndDecodeBytes(bytes, extension);
 
-      if (!outcome.ok) {
+      if ('reason' in outcome) {
         const skippedEntry: SkippedFile = {
           id: entry.id,
           name: entry.name,
