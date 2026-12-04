@@ -1004,7 +1004,7 @@ export default function App() {
               className="grid shrink-0 grid-cols-3 rounded-[6px] p-0.5 md:hidden"
               style={{
                 backgroundColor: 'var(--kestrel-surface-elevated)',
-                border: '1px solid var(--kestrel-border)',
+                border: '1px solid var(--border-interactive)',
               }}
             >
               {(['workspace', 'index', 'analytics'] as const).map((view) => {

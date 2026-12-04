@@ -322,7 +322,7 @@ export function AuthDrawer({
             className="relative grid grid-cols-2 rounded-[7px] p-0.5"
             style={{
               backgroundColor: 'var(--kestrel-surface-elevated)',
-              border: '1px solid var(--kestrel-border)',
+              border: '1px solid var(--border-interactive)',
             }}
           >
             <span
@@ -404,10 +404,9 @@ export function AuthDrawer({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ada Lovelace"
-                  className="rounded-[6px] border px-3 py-2 text-sm transition-colors focus:border-[#2563EB] focus:outline-none"
+                  className="kestrel-input rounded-[6px] px-3 py-2 text-sm"
                   style={{
                     backgroundColor: 'var(--kestrel-surface)',
-                    borderColor: 'var(--kestrel-border)',
                     color: 'var(--kestrel-text)',
                   }}
                 />
@@ -430,10 +429,9 @@ export function AuthDrawer({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@domain.com"
-                className="rounded-[6px] border px-3 py-2 text-sm transition-colors focus:border-[#2563EB] focus:outline-none"
+                className="kestrel-input rounded-[6px] px-3 py-2 text-sm"
                 style={{
                   backgroundColor: 'var(--kestrel-surface)',
-                  borderColor: 'var(--kestrel-border)',
                   color: 'var(--kestrel-text)',
                 }}
               />
@@ -456,10 +454,9 @@ export function AuthDrawer({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Minimum 6 characters"
-                className="rounded-[6px] border px-3 py-2 text-sm transition-colors focus:border-[#2563EB] focus:outline-none"
+                className="kestrel-input rounded-[6px] px-3 py-2 text-sm"
                 style={{
                   backgroundColor: 'var(--kestrel-surface)',
-                  borderColor: 'var(--kestrel-border)',
                   color: 'var(--kestrel-text)',
                 }}
               />
@@ -481,10 +478,9 @@ export function AuthDrawer({
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter password"
-                  className="rounded-[6px] border px-3 py-2 text-sm transition-colors focus:border-[#2563EB] focus:outline-none"
+                  className="kestrel-input rounded-[6px] px-3 py-2 text-sm"
                   style={{
                     backgroundColor: 'var(--kestrel-surface)',
-                    borderColor: 'var(--kestrel-border)',
                     color: 'var(--kestrel-text)',
                   }}
                 />
@@ -530,7 +526,7 @@ export function AuthDrawer({
               onClose();
               onOpenGoogleModal();
             }}
-            className="kestrel-btn-glass flex w-full items-center justify-center gap-2.5 rounded-[6px] border border-[var(--kestrel-border-strong)] bg-[var(--kestrel-surface-elevated)] px-4 py-2.5 text-xs font-medium text-[var(--kestrel-text)] transition-all duration-150 hover:border-[#2563EB] hover:bg-[var(--kestrel-btn-glass-hover)] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB]"
+            className="kestrel-btn-glass flex w-full items-center justify-center gap-2.5 rounded-[6px] px-4 py-2.5 text-xs font-medium text-[var(--kestrel-text)] hover:border-[var(--border-interactive-hover)] dark:hover:border-[#2563EB] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB]"
           >
             <GoogleLogo className="h-[18px] w-[18px] shrink-0" />
             <span>Continue with Google</span>

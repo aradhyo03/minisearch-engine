@@ -262,10 +262,10 @@ export function GoogleAccountModal({
             <div className="flex flex-col gap-4">
               {hasSavedAccounts ? (
                 <div
-                  className="divide-y rounded-[12px] border overflow-hidden shadow-sm"
+                  className="kestrel-divide-y rounded-[12px] border overflow-hidden shadow-sm"
                   style={{
                     backgroundColor: 'var(--kestrel-surface)',
-                    borderColor: 'var(--kestrel-border)',
+                    borderColor: 'var(--border-primary)',
                   }}
                 >
                   {accounts.map((acc) => (
@@ -307,17 +307,16 @@ export function GoogleAccountModal({
                   setStep('manual');
                   setError(null);
                 }}
-                className="flex items-center gap-3 rounded-[12px] border px-4 py-3 text-left transition-colors hover:border-[#2563EB] hover:bg-[#2563EB]/5"
+                className="flex items-center gap-3 rounded-[12px] border border-[var(--border-interactive)] px-4 py-3 text-left transition-colors duration-200 hover:border-[var(--border-interactive-hover)] dark:hover:border-[#2563EB] hover:bg-[#2563EB]/5 focus-visible:border-[#2563EB] focus-visible:outline-none"
                 style={{
                   backgroundColor: 'var(--kestrel-surface)',
-                  borderColor: 'var(--kestrel-border)',
                 }}
               >
                 <div
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border"
                   style={{
                     backgroundColor: 'var(--kestrel-surface-elevated)',
-                    borderColor: 'var(--kestrel-border-strong)',
+                    borderColor: 'var(--border-interactive)',
                     color: 'var(--kestrel-text-muted)',
                   }}
                 >
@@ -383,10 +382,9 @@ export function GoogleAccountModal({
                   onChange={(e) => setInputEmail(e.target.value)}
                   placeholder="name@gmail.com"
                   autoFocus
-                  className="rounded-[8px] border px-3.5 py-2.5 text-sm transition-colors focus:border-[#2563EB] focus:outline-none"
+                  className="kestrel-input rounded-[8px] px-3.5 py-2.5 text-sm"
                   style={{
                     backgroundColor: 'var(--kestrel-surface)',
-                    borderColor: 'var(--kestrel-border)',
                     color: 'var(--kestrel-text)',
                   }}
                 />
@@ -406,10 +404,9 @@ export function GoogleAccountModal({
                   value={inputName}
                   onChange={(e) => setInputName(e.target.value)}
                   placeholder="Auto-derived from email if empty"
-                  className="rounded-[8px] border px-3.5 py-2.5 text-sm transition-colors focus:border-[#2563EB] focus:outline-none"
+                  className="kestrel-input rounded-[8px] px-3.5 py-2.5 text-sm"
                   style={{
                     backgroundColor: 'var(--kestrel-surface)',
-                    borderColor: 'var(--kestrel-border)',
                     color: 'var(--kestrel-text)',
                   }}
                 />

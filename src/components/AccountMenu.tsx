@@ -86,10 +86,10 @@ export function AccountMenu({
         aria-label="Account menu"
         aria-haspopup="menu"
         aria-expanded={menuOpen}
-        className={`kestrel-btn-glass relative flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-150 focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
+        className={`kestrel-btn-glass relative flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
           menuOpen
             ? 'border-[#2563EB] bg-[rgba(37,99,235,0.12)] text-[#2563EB]'
-            : 'border-[var(--kestrel-border-strong)] bg-[var(--kestrel-surface-elevated)] text-[var(--kestrel-text)] hover:border-[#2563EB] hover:bg-[var(--kestrel-btn-glass-hover)] hover:text-[#2563EB]'
+            : 'border-[var(--border-interactive)] bg-[var(--kestrel-btn-glass-bg)] text-[var(--kestrel-text)] hover:border-[var(--border-interactive-hover)] hover:bg-[var(--kestrel-btn-glass-hover)] hover:text-[#2563EB] dark:hover:border-[#2563EB] focus-visible:border-[#2563EB]'
         }`}
       >
         {user ? (
@@ -110,7 +110,7 @@ export function AccountMenu({
           className="absolute top-[calc(100%+8px)] right-0 z-50 w-72 overflow-hidden rounded-[10px] border shadow-2xl backdrop-blur-md"
           style={{
             backgroundColor: 'var(--kestrel-bg)',
-            borderColor: 'var(--kestrel-border-strong)',
+            borderColor: 'var(--border-interactive)',
           }}
         >
           {/* Account Info Header */}
@@ -118,7 +118,7 @@ export function AccountMenu({
             className="border-b px-4 py-3"
             style={{
               backgroundColor: 'var(--kestrel-surface)',
-              borderColor: 'var(--kestrel-border-subtle)',
+              borderColor: 'var(--border-subtle)',
             }}
           >
             {user ? (
@@ -212,7 +212,7 @@ export function AccountMenu({
                 className="inline-flex items-center gap-1 rounded-[6px] border p-0.5"
                 style={{
                   backgroundColor: 'var(--kestrel-surface-elevated)',
-                  borderColor: 'var(--kestrel-border)',
+                  borderColor: 'var(--border-interactive)',
                 }}
               >
                 {(['dark', 'light'] as const).map((mode) => {

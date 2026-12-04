@@ -397,7 +397,7 @@ export function UploadModal({
               className="grid grid-cols-2 gap-1.5 rounded-[6px] border p-1"
               style={{
                 backgroundColor: 'var(--kestrel-surface)',
-                borderColor: 'var(--kestrel-border)',
+                borderColor: 'var(--border-interactive)',
               }}
             >
               <button
@@ -452,10 +452,9 @@ export function UploadModal({
                   setHasEditedName(true);
                 }}
                 placeholder={getNextDefaultCorpusName(existingCorpusNames)}
-                className="w-full rounded-[6px] border px-3 py-2 text-xs font-medium transition-colors focus:border-[#2563EB] focus:outline-none"
+                className="kestrel-input w-full rounded-[6px] px-3 py-2 text-xs font-medium"
                 style={{
                   backgroundColor: 'var(--kestrel-surface-elevated)',
-                  borderColor: 'var(--kestrel-border-strong)',
                   color: 'var(--kestrel-text)',
                 }}
               />
@@ -545,11 +544,11 @@ export function UploadModal({
             }}
             onDragLeave={() => setIsDragging(false)}
             onDrop={(e) => void handleDrop(e)}
-            className="flex flex-col items-center justify-center gap-1.5 rounded-[6px] border border-dashed px-4 py-5 text-center transition-colors"
+            className="flex flex-col items-center justify-center gap-1.5 rounded-[6px] border border-dashed px-4 py-5 text-center transition-colors duration-200"
             style={{
               borderColor: isDragging
                 ? '#2563EB'
-                : 'var(--kestrel-border-strong)',
+                : 'var(--border-interactive)',
               backgroundColor: isDragging
                 ? 'rgba(37, 99, 235, 0.08)'
                 : 'var(--kestrel-surface)',

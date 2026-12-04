@@ -546,12 +546,13 @@ export function SearchResults({
                   ? `recent-search-option-${activeDropdownIndex}`
                   : undefined
               }
-              className="w-full rounded-[6px] border py-2 pl-9 pr-12 text-sm transition-colors placeholder:opacity-60 focus:border-[#2563EB] focus:outline-none"
+              className={`kestrel-input w-full rounded-[6px] py-2 pl-9 pr-12 text-sm placeholder:opacity-60 ${
+                hasExecutedQuery
+                  ? 'border-[rgba(37,99,235,0.55)] focus:border-[#2563EB]'
+                  : ''
+              }`}
               style={{
                 backgroundColor: 'var(--kestrel-surface-elevated)',
-                borderColor: hasExecutedQuery
-                  ? 'rgba(37, 99, 235, 0.55)'
-                  : 'var(--kestrel-border-strong)',
                 color: 'var(--kestrel-text)',
               }}
             />
@@ -727,10 +728,10 @@ export function SearchResults({
                       role="radio"
                       aria-checked={isActive}
                       onClick={() => onLogicModeChange(mode)}
-                      className={`kestrel-tactile inline-flex h-8 items-center justify-center whitespace-nowrap rounded-[6px] border px-2.5 font-mono text-xs font-medium leading-none transition-all duration-150 focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
+                      className={`kestrel-tactile inline-flex h-8 items-center justify-center whitespace-nowrap rounded-[6px] border px-2.5 font-mono text-xs font-medium leading-none transition-all duration-200 focus-visible:border-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
                         isActive
                           ? 'border-[#2563EB] bg-[#2563EB] text-white shadow-xs'
-                          : 'border-[var(--kestrel-border-strong)] bg-[var(--kestrel-surface-elevated)] text-[var(--kestrel-text-muted)] hover:border-[#2563EB] hover:bg-[var(--kestrel-btn-glass-hover)] hover:text-[var(--kestrel-text)]'
+                          : 'border-[var(--border-interactive)] bg-[var(--kestrel-btn-glass-bg)] text-[var(--kestrel-text-muted)] hover:border-[var(--border-interactive-hover)] hover:bg-[var(--kestrel-btn-glass-hover)] hover:text-[var(--kestrel-text)] dark:bg-[var(--kestrel-surface-elevated)] dark:hover:border-[#2563EB]'
                       }`}
                     >
                       {mode}
@@ -758,10 +759,10 @@ export function SearchResults({
                   aria-expanded={openFooterDropdown === 'pageSize'}
                   onClick={() => toggleFooterDropdown('pageSize')}
                   onKeyDown={(e) => handleFooterDropdownKeyDown(e, 'pageSize')}
-                  className={`kestrel-tactile inline-flex h-8 items-center justify-between gap-2 whitespace-nowrap rounded-[6px] border px-2.5 font-mono text-xs font-medium leading-none tabular-nums transition-all duration-150 focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
+                  className={`kestrel-tactile inline-flex h-8 items-center justify-between gap-2 whitespace-nowrap rounded-[6px] border px-2.5 font-mono text-xs font-medium leading-none tabular-nums transition-all duration-200 focus-visible:border-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
                     openFooterDropdown === 'pageSize'
                       ? 'border-[#2563EB] bg-[var(--kestrel-surface-elevated)] text-[#2563EB]'
-                      : 'border-[var(--kestrel-border-strong)] bg-[var(--kestrel-surface-elevated)] text-[var(--kestrel-text)] hover:border-[#2563EB] hover:bg-[var(--kestrel-btn-glass-hover)] hover:text-[#2563EB]'
+                      : 'border-[var(--border-interactive)] bg-[var(--kestrel-btn-glass-bg)] text-[var(--kestrel-text)] hover:border-[var(--border-interactive-hover)] hover:bg-[var(--kestrel-btn-glass-hover)] hover:text-[#2563EB] dark:bg-[var(--kestrel-surface-elevated)] dark:hover:border-[#2563EB]'
                   }`}
                 >
                   <span>{pageSize}</span>
@@ -849,10 +850,10 @@ export function SearchResults({
                 aria-expanded={openFooterDropdown === 'sortBy'}
                 onClick={() => toggleFooterDropdown('sortBy')}
                 onKeyDown={(e) => handleFooterDropdownKeyDown(e, 'sortBy')}
-                className={`kestrel-tactile inline-flex h-8 items-center justify-between gap-2 whitespace-nowrap rounded-[6px] border px-2.5 text-xs font-medium leading-none transition-all duration-150 focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
+                className={`kestrel-tactile inline-flex h-8 items-center justify-between gap-2 whitespace-nowrap rounded-[6px] border px-2.5 text-xs font-medium leading-none transition-all duration-200 focus-visible:border-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
                   openFooterDropdown === 'sortBy'
                     ? 'border-[#2563EB] bg-[var(--kestrel-surface-elevated)] text-[#2563EB]'
-                    : 'border-[var(--kestrel-border-strong)] bg-[var(--kestrel-surface-elevated)] text-[var(--kestrel-text)] hover:border-[#2563EB] hover:bg-[var(--kestrel-btn-glass-hover)] hover:text-[#2563EB]'
+                    : 'border-[var(--border-interactive)] bg-[var(--kestrel-btn-glass-bg)] text-[var(--kestrel-text)] hover:border-[var(--border-interactive-hover)] hover:bg-[var(--kestrel-btn-glass-hover)] hover:text-[#2563EB] dark:bg-[var(--kestrel-surface-elevated)] dark:hover:border-[#2563EB]'
                 }`}
               >
                 <span>{activeSortOption.label}</span>

@@ -35,7 +35,7 @@ export function TopBar({
       className="sticky top-0 z-30 border-b backdrop-blur-md"
       style={{
         backgroundColor: 'var(--kestrel-glass)',
-        borderColor: 'var(--kestrel-border)',
+        borderColor: 'var(--border-primary)',
       }}
     >
       <div className="mx-auto grid h-14 max-w-[1440px] grid-cols-[auto_auto] items-center justify-between gap-3 px-4 sm:px-6 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-6 lg:px-8">

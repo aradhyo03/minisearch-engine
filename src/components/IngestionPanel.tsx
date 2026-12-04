@@ -232,10 +232,10 @@ export function IngestionPanel({
                 return (
                   <li
                     key={corpus.id}
-                    className={`group flex items-center justify-between gap-1.5 rounded-[6px] border px-2 py-1.5 transition-all duration-150 ${
+                    className={`group flex items-center justify-between gap-1.5 rounded-[6px] border px-2 py-1.5 transition-all duration-200 ${
                       isActive
-                        ? 'border-[rgba(37,99,235,0.45)] bg-[rgba(37,99,235,0.1)]'
-                        : 'border-[var(--kestrel-border-subtle)] bg-[var(--kestrel-surface)] hover:border-[rgba(37,99,235,0.4)] hover:bg-[var(--kestrel-surface-elevated)]'
+                        ? 'border-[rgba(37,99,235,0.5)] bg-[rgba(37,99,235,0.1)]'
+                        : 'border-[var(--border-primary)] bg-[var(--kestrel-surface)] hover:border-[var(--border-interactive-hover)] dark:hover:border-[rgba(37,99,235,0.4)] hover:bg-[var(--kestrel-surface-elevated)]'
                     }`}
                   >
                     {isRenaming ? (
@@ -408,7 +408,7 @@ export function IngestionPanel({
           className="relative mt-3 grid shrink-0 grid-cols-3 rounded-[6px] p-0.5"
           style={{
             backgroundColor: 'var(--kestrel-surface-elevated)',
-            border: '1px solid var(--kestrel-border)',
+            border: '1px solid var(--border-interactive)',
           }}
         >
           <span

@@ -235,8 +235,8 @@ export function HomeView({
             <div
               className="flex items-center justify-between border-b px-4 py-2.5"
               style={{
-                backgroundColor: 'var(--kestrel-surface-elevated)',
-                borderColor: 'var(--kestrel-border-subtle)',
+                backgroundColor: 'var(--kestrel-surface)',
+                borderColor: 'var(--border-primary)',
               }}
             >
               <div className="flex items-center gap-2">
@@ -274,14 +274,14 @@ export function HomeView({
             {/* Miniature Search Bar */}
             <div
               className="border-b px-4 py-3"
-              style={{ borderColor: 'var(--kestrel-border-subtle)' }}
+              style={{ borderColor: 'var(--border-subtle)' }}
             >
               <div className="flex items-center gap-2">
                 <div
                   className="flex flex-1 items-center gap-2 rounded-[6px] border px-3 py-1.5"
                   style={{
                     backgroundColor: 'var(--kestrel-bg)',
-                    borderColor: 'var(--kestrel-border)',
+                    borderColor: 'var(--border-interactive)',
                   }}
                 >
                   <Search
@@ -405,7 +405,7 @@ export function HomeView({
               <div
                 key={item.title}
                 className={`px-5 py-4 ${borderClasses}`}
-                style={{ borderColor: 'var(--kestrel-border-subtle)' }}
+                style={{ borderColor: 'var(--border-subtle)' }}
               >
                 <h2
                   className="text-sm font-medium tracking-tight"
@@ -429,7 +429,7 @@ export function HomeView({
       <section
         aria-label="Feature showcase"
         className="grid grid-cols-1 gap-8 border-b py-10 lg:grid-cols-12 lg:gap-10 lg:py-12"
-        style={{ borderColor: 'var(--kestrel-border)' }}
+        style={{ borderColor: 'var(--border-primary)' }}
       >
         {/* Left Column (~34%) */}
         <div className="kestrel-reveal lg:col-span-4">

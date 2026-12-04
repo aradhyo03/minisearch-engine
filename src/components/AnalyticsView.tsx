@@ -431,7 +431,7 @@ export function AnalyticsView({
             type="button"
             disabled={records.length === 0}
             onClick={onClearActivity}
-            className="kestrel-tactile inline-flex shrink-0 items-center gap-1.5 self-start whitespace-nowrap rounded-[6px] border border-[var(--kestrel-border)] bg-[var(--kestrel-surface)] px-3 py-1.5 text-xs font-medium text-[#DC2626] dark:text-[#EF4444] transition-colors hover:border-red-500/45 hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-45 sm:self-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+            className="kestrel-tactile inline-flex shrink-0 items-center gap-1.5 self-start whitespace-nowrap rounded-[6px] border border-[var(--border-interactive)] bg-[var(--kestrel-surface)] px-3 py-1.5 text-xs font-medium text-[#DC2626] dark:text-[#EF4444] transition-colors duration-200 hover:border-red-500/45 hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-45 sm:self-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
           >
             <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Clear activity</span>
@@ -444,7 +444,7 @@ export function AnalyticsView({
               <tr
                 className="border-b font-mono text-[11px] uppercase tracking-wider"
                 style={{
-                  borderColor: 'var(--kestrel-border)',
+                  borderColor: 'var(--border-primary)',
                   color: 'var(--kestrel-text-subtle)',
                 }}
               >

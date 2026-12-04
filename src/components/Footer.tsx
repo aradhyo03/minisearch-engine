@@ -23,7 +23,7 @@ export function Footer({
       className="mt-auto border-t transition-colors duration-200"
       style={{
         backgroundColor: 'var(--kestrel-surface)',
-        borderColor: 'var(--kestrel-border)',
+        borderColor: 'var(--border-primary)',
       }}
     >
       <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
@@ -144,7 +144,7 @@ export function Footer({
         <div
           className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-t pt-6 text-[11px]"
           style={{
-            borderColor: 'var(--kestrel-border)',
+            borderColor: 'var(--border-subtle)',
             color: 'var(--kestrel-text-subtle)',
           }}
         >
